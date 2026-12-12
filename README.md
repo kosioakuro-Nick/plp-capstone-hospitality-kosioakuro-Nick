@@ -19,19 +19,18 @@ Independent hotels lose substantial revenue to high booking cancellation rates a
 
 ## Success Criteria
 * Build a reproducible Python cleaning pipeline and normalized SQLite database.
-* Statistically validate key cancellation drivers (p < 0.05).
-* Identify policy changes projected to recover 5%–10% of lost cancellation revenue.
+* Statistically validate key cancellation drivers (\(p < 0.05\)).
+* Identify policy changes projected to recover 5%–10% of lost cancellation revenue (\$836K–\$1.67M).
 
 ## Key Findings
-*(Update these bullet points after running `notebooks/03_analysis.ipynb`)*
-* **Finding 1:** [Insert overall cancellation rate % and total lost revenue]
-* **Finding 2:** [Insert top performing channel vs. highest cancellation channel]
-* **Finding 3:** [Insert lead time impact and Chi-Square / Mann-Whitney p-value]
+* **Severe Revenue Leakage:** Across **119,208 valid bookings**, the properties realized **\$25,986,976.03** at a mean ADR of **\$100.17**, but lost **\$16,721,837.10** (39.15% of expected booking value) due to a **37.08% overall cancellation rate**.
+* **Channel Mix & Risk:** Distribution channels significantly impact cancellation likelihood (\(\chi^2\) test, \(p < 0.001\)). Online Travel Agencies (Online TA) drive the largest volume but experience high cancellation rates alongside 15%–20% commission fees, whereas Direct and Corporate channels deliver superior revenue retention.
+* **Advance Lead Time & Repeat Loyalty:** Canceled stays are booked significantly further in advance than completed stays (Mann-Whitney U test, \(p < 0.001\)), with `90+ day` advance reservations carrying the highest cancellation risk. Repeat guests cancel at a fraction of the rate of first-time OTA guests and experience fewer room reassignments.
 
 ## Tools Used
 * **Python:** `pandas`, `numpy`, `scipy`, `matplotlib`, `seaborn`, `openpyxl`
 * **Database:** SQLite (`data/hotel_revenue.db`)
-* **BI & Reporting:** Google Looker Studio, Excel, Markdown/PDF
+* **BI & Reporting:** Google Looker Studio, Microsoft Excel, Markdown/PDF
 
 ## Repository Structure
 ```text
@@ -47,22 +46,23 @@ Independent hotels lose substantial revenue to high booking cancellation rates a
 ## How to Run
 1. Clone this repository:
    ```bash
-   git clone <your-repo-url>
-   cd plp-capstone-<track>-<firstname>-<lastname>
+   git clone https://github.com/kosioakuro-Nick/plp-capstone-hospitality-kosioakuro-Nick.git
+   cd https://github.com/kosioakuro-Nick/plp-capstone-hospitality-kosioakuro-Nick.git
    ```
 2. Install required libraries:
    ```bash
    pip install -r requirements.txt
    ```
 3. Run the Jupyter notebooks in order:
-   * `notebooks/01_cleaning.ipynb` (Audits raw data, cleans it, and builds `data/hotel_revenue.db`)
+   * `notebooks/01_cleaning.ipynb` (Audits raw data across 6 dimensions, cleans anomalies, and builds `data/hotel_revenue.db`)
    * `notebooks/02_eda.ipynb` (Generates univariate, bivariate, and segmentation charts)
-   * `notebooks/03_analysis.ipynb` (Runs SQL queries, statistical tests, and exports `reports/stakeholder_summary.xlsx`)
+   * `notebooks/03_analysis.ipynb` (Executes SQL queries via `pd.read_sql`, calculates KPIs, runs statistical tests, and exports `reports/stakeholder_summary.xlsx`)
 
 ## Dashboard Link
-* **Live Looker Studio Dashboard:** [Paste your Looker Studio link here once built]
+* **Live Looker Studio Dashboard:** https://datastudio.google.com/s/u0IkiMdJR-0
+* **Static Preview:** See `reports/dashboard.png`
 
 ## Author
-* **Name:** [Your Full Name]
-* **Track:** [Your Track / Custom Hospitality]
-* **GitHub:** [Your GitHub Profile Link]
+* **Name:** Nick Akuro
+* **Track:** Custom Hospitality
+* **GitHub:** https://github.com/kosioakuro-Nick/plp-capstone-hospitality-kosioakuro-Nick.git
